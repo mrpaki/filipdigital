@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filip Digital — Fotografija</title>
+<meta name="description" content="Filip Digital — profesionalna fotografija: događaji, portreti, sport i nekretnine. Zabeležite svoj trenutak.">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/filipdigital-favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F0F11;
+    --surface:#17171A;
+    --surface-2:#1E1E22;
+    --paper:#F2EFE9;
+    --muted:#8A8A92;
+    --accent:#E8A23D;
+    --accent-dim:#a6742a;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);color:var(--paper);
+    font-family:"Inter",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.02;letter-spacing:-.02em;font-weight:800}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:"JetBrains Mono",monospace}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+
+  /* NAV */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s}
+  header.scrolled{background:rgba(15,15,17,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand{display:flex;align-items:center;color:var(--paper)}
+  .brand svg{height:20px;width:auto;display:block}
+  .navlinks{display:flex;gap:34px;align-items:center}
+  .navlinks a{font-size:14px;color:var(--muted);transition:color .2s}
+  .navlinks a:hover{color:var(--paper)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#1a1204;font-weight:600;font-size:14px;padding:11px 20px;border-radius:100px;transition:transform .15s,box-shadow .2s;border:none;cursor:pointer}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(232,162,61,.35)}
+  .btn.ghost{background:transparent;color:var(--paper);border:1px solid var(--line-strong)}
+  .btn.ghost:hover{box-shadow:none;border-color:var(--paper)}
+  .burger{display:none;background:none;border:none;color:var(--paper);cursor:pointer}
+
+  /* HERO */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding-bottom:clamp(48px,8vh,96px)}
+  .hero-img{position:absolute;inset:0;z-index:-2}
+  .hero-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.03)}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(15,15,17,.55) 0%,rgba(15,15,17,.2) 40%,rgba(15,15,17,.92) 100%)}
+  .hero-inner{max-width:820px}
+  .hero h1{font-size:clamp(44px,8vw,104px);margin:18px 0 22px}
+  .hero h1 .amber{color:var(--accent)}
+  .hero p.lead{font-size:clamp(16px,2vw,20px);color:#d8d4cc;max-width:540px;margin-bottom:32px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .scrollcue{position:absolute;right:clamp(20px,5vw,64px);bottom:40px;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.2em;color:var(--muted);writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
+  .scrollcue::after{content:"";width:1px;height:46px;background:linear-gradient(var(--accent),transparent)}
+
+  /* SECTIONS */
+  section{padding:clamp(80px,12vh,140px) 0}
+  .sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:52px;flex-wrap:wrap}
+  .sechead h2{font-size:clamp(30px,4.5vw,54px);max-width:600px}
+  .sechead p{color:var(--muted);max-width:340px;font-size:15px}
+
+  /* CATEGORIES */
+  .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .cat{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;cursor:pointer;background:var(--surface)}
+  .cat img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1);filter:brightness(.72)}
+  .cat:hover img{transform:scale(1.06);filter:brightness(.85)}
+  .cat-body{position:absolute;left:0;right:0;bottom:0;padding:22px;z-index:2;
+    background:linear-gradient(transparent,rgba(15,15,17,.85))}
+  .cat-idx{font-family:"JetBrains Mono";font-size:11px;color:var(--accent);letter-spacing:.15em}
+  .cat h3{font-size:23px;margin:6px 0 4px}
+  .cat-body span{font-size:13px;color:var(--muted)}
+  .cat .arrow{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;z-index:2;opacity:0;transform:translateY(-6px);transition:.3s;background:rgba(15,15,17,.4)}
+  .cat:hover .arrow{opacity:1;transform:translateY(0)}
+
+  /* GALLERY TEASER */
+  .gal-teaser{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:180px;gap:12px}
+  .gt{overflow:hidden;border-radius:12px;position:relative}
+  .gt:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .gt:nth-child(4){grid-column:span 2}
+  .gt:nth-child(5){grid-row:span 2}
+  .gt img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .gt:hover img{transform:scale(1.05)}
+
+  /* PROTECTED IMAGE CHROME (shared) */
+  .protect{position:relative;isolation:isolate}
+  .protect img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+  .protect::before{content:"";position:absolute;inset:0;z-index:3}      /* overlay steals right-click/drag */
+  .wm{position:absolute;right:10px;bottom:9px;z-index:4;font-family:"JetBrains Mono";font-size:10px;letter-spacing:.12em;color:rgba(255,255,255,.6);text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none;text-transform:uppercase}
+  .lockbadge{position:absolute;top:10px;left:10px;z-index:4;display:flex;align-items:center;gap:6px;font-family:"JetBrains Mono";font-size:11px;
+    background:rgba(15,15,17,.7);backdrop-filter:blur(6px);border:1px solid var(--line);color:var(--paper);
+    padding:5px 10px;border-radius:100px;opacity:0;transform:translateY(-4px);transition:.25s;pointer-events:none}
+  .protect:hover .lockbadge{opacity:1;transform:translateY(0)}
+  .lockbadge svg{width:11px;height:11px}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+  .about .portrait{aspect-ratio:4/5;border-radius:16px;overflow:hidden}
+  .about .portrait img{width:100%;height:100%;object-fit:cover}
+  .about h2{font-size:clamp(28px,4vw,46px);margin-bottom:22px}
+  .about p{color:#c9c6bf;margin-bottom:18px;font-size:16px}
+  .stats{display:flex;gap:34px;margin-top:30px}
+  .stat b{font-family:"Bricolage Grotesque";font-size:34px;display:block;color:var(--accent)}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  /* CONTACT */
+  #kontakt{background:var(--surface);border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+  .contact-grid h2{font-size:clamp(30px,4.5vw,52px);margin-bottom:18px}
+  .contact-grid p{color:var(--muted);margin-bottom:30px;max-width:420px}
+  .clist{display:flex;flex-direction:column;gap:2px}
+  .crow{display:flex;align-items:center;gap:16px;padding:18px 4px;border-bottom:1px solid var(--line);transition:.2s}
+  .crow:hover{padding-left:12px}
+  .crow .ic{width:40px;height:40px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;color:var(--accent);flex-shrink:0}
+  .crow small{display:block;color:var(--muted);font-size:12px;font-family:"JetBrains Mono";letter-spacing:.1em;text-transform:uppercase}
+  .crow strong{font-weight:500;font-size:16px}
+
+  footer{border-top:1px solid var(--line);padding:38px 0}
+  .foot{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;flex-wrap:wrap;gap:14px}
+  .foot a:hover{color:var(--paper)}
+
+  /* MODAL */
+  .modal-bg{position:fixed;inset:0;z-index:100;background:rgba(8,8,9,.72);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .25s}
+  .modal-bg.open{display:flex;opacity:1}
+  .modal{background:var(--surface);border:1px solid var(--line-strong);border-radius:20px;max-width:560px;width:100%;overflow:hidden;transform:translateY(14px) scale(.98);transition:.3s}
+  .modal-bg.open .modal{transform:none}
+  .modal-top{padding:28px 30px 22px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:flex-start}
+  .modal-top .lk{width:44px;height:44px;border-radius:12px;background:rgba(232,162,61,.12);color:var(--accent);display:grid;place-items:center;flex-shrink:0}
+  .modal-top h3{font-size:22px;margin-bottom:5px}
+  .modal-top p{color:var(--muted);font-size:14px}
+  .tiers{padding:22px 30px}
+  .tier{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+  .tier:last-child{border-bottom:none}
+  .tier .t-name{font-weight:600;font-size:15px}
+  .tier .t-name small{display:block;color:var(--muted);font-weight:400;font-size:12.5px;margin-top:2px}
+  .tier .t-price{font-family:"JetBrains Mono";font-weight:600;color:var(--accent);font-size:16px;white-space:nowrap}
+  .modal-foot{padding:0 30px 28px;display:flex;gap:12px;flex-wrap:wrap}
+  .modal-foot .btn{flex:1;justify-content:center}
+  .modal-note{padding:0 30px 24px;color:var(--muted);font-size:12px;line-height:1.5}
+  .xclose{position:absolute;top:18px;right:20px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:22px;line-height:1;z-index:2}
+
+  @media(max-width:900px){
+    .cats{grid-template-columns:repeat(2,1fr)}
+    .about,.contact-grid{grid-template-columns:1fr}
+    .about .portrait{order:-1;max-height:420px}
+    .gal-teaser{grid-template-columns:repeat(3,1fr);grid-auto-rows:150px}
+    .gt:nth-child(1){grid-column:span 2;grid-row:span 2}
+    .navlinks{display:none}
+    .navlinks.show{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:var(--ink);border-bottom:1px solid var(--line);padding:20px clamp(20px,5vw,64px);gap:18px}
+    .burger{display:block}
+    header nav .btn{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap">
+    <nav>
+      <a href="#" class="brand" aria-label="Filip Digital"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true" viewBox="0 0 3960 480"><path d="M2253.5 11.6c-3.3.7-12 1.8-19.4 2.4a82 82 0 0 0-31.1 6.5 86 86 0 0 1-15.4 4.5c-7.5 1.2-9.3 1.9-14.6 6.1a32 32 0 0 1-9.1 4.3c-3.1.8-7.6 3.1-10 5.1a38 38 0 0 1-9.1 5.1c-2.6.8-6 2.9-7.5 4.5a26 26 0 0 1-6.5 4.9c-2 1.1-4.6 3.2-5.7 4.7a35 35 0 0 1-5.9 5.2 130 130 0 0 0-24.1 23.2l-15.6 17a24 24 0 0 0-4.5 5.6 32 32 0 0 1-4 6.3 46 46 0 0 0-5.6 10.4c-.9 2.8-3.2 6.8-5 8.8-2 2.3-3.9 6-4.9 9.5-.9 3.2-3.3 9.6-5.5 14.3a62 62 0 0 0-5 16.7 102 102 0 0 1-3.5 15.4 160 160 0 0 0-5.7 47.4c-.2 23.2 1.6 38.5 5.7 51 1.8 5.5 3.6 12.9 4 16.5q.6 6.5 4.4 14.5c2.1 4.4 4.6 10.5 5.6 13.5s3.2 7.5 5 9.9c1.9 2.4 4.1 6.7 5 9.7.9 3.2 3.1 7.1 5.5 9.9 2.2 2.5 4 5 4 5.6s2.1 3.3 4.8 6.3a549 549 0 0 1 16.7 20 93 93 0 0 0 19.9 18.5c3.7 2.1 6.9 4.6 19.2 15.3 3 2.7 6 4.8 6.8 4.8s4.3 2 7.8 4.4c3.6 2.4 8.3 4.9 10.5 5.5 2.3.6 6.7 2.9 10 5 4.1 2.8 7.7 4.3 12.2 5.1 3.6.6 10.6 2.9 15.5 5a55 55 0 0 0 19.4 4.9c5.6.6 13.7 2 17.9 3.1s10.4 2 13.8 2 9.5.9 13.6 2a74 74 0 0 0 33.8 0c4.1-1.1 10.6-2 14.5-2s11.6-1 17.6-2.4c5.8-1.4 14.1-2.9 18.6-3.5a55 55 0 0 0 14-3.6c3.2-1.5 10.1-3.7 15.2-5a55 55 0 0 0 14.2-5.5c2.6-1.7 8.2-4.2 12.4-5.4 4.1-1.3 9-3.6 10.8-5.1s5.3-3.6 7.8-4.7 5.4-2.8 6.5-3.8c1.1-1.1 4.3-3.2 7.1-4.7a56 56 0 0 0 18.3-15.7c1.7-4.4 1.5-170.3-.2-173.5-.6-1.4-2.8-3.4-4.7-4.5-3.3-2-5.3-2.1-35.9-2.4l-32.4-.3-5.3 2.7c-9.7 4.9-8.8-1.9-9.4 70.8-.4 52.2-.8 64.6-1.9 66.8q-1.4 2.7-6 4.4c-2.5.9-8.2 3.4-12.6 5.5-7.2 3.5-9.2 4-20.5 5-6.9.6-16 2-20.2 3a134 134 0 0 1-45.6 0 260 260 0 0 0-19.7-3c-8.2-1-11-1.8-16-4.5a65 65 0 0 0-11.4-5c-2.9-.8-8.1-3.3-11.5-5.4a46 46 0 0 0-8.6-4.7c-1.3-.4-4.5-2.7-7-5.1s-7.6-7.1-11.5-10.5c-3.8-3.5-8-7.7-9.2-9.4a20 20 0 0 0-4.8-4.9c-1.4-1-3.5-3.7-4.5-6.1a49 49 0 0 0-4.9-8.5 48 48 0 0 1-4.7-9.3c-.9-2.9-3.2-7.7-5-10.7-1.9-3.1-3.9-8-4.4-11l-2.6-13.5c-5.8-29.8-6.4-38-4-51l3.5-18.5 3.1-16.9c.5-2.9 2.3-7.5 4.1-10.2s3.9-7.5 4.9-10.8a32 32 0 0 1 4.8-9.8c1.6-2.1 3.7-5.4 4.7-7.3 1.8-3.5 5.1-7.2 17.3-19.1 13.2-13 17.7-16.5 24.4-19.3 3.6-1.5 7.4-3.6 8.4-4.7s4.9-2.9 8.8-4 10.5-3.7 14.7-5.5a86 86 0 0 1 33.8-5.4c4 0 9.9-.7 13.2-1.5 5.2-1.4 6.8-1.4 15.1 0 5.1.8 12.2 1.5 15.8 1.5 12.3 0 23.1 1.9 29.5 5a103 103 0 0 0 13.7 5.4 52 52 0 0 1 12.5 5.8 39 39 0 0 0 8.1 4.6 107 107 0 0 1 21.9 15.4c5.8 4.9 10.7 6.5 16.3 5.3 4.1-.9 45.8-42.4 47.1-46.8 1.6-5.5-.5-9.6-8.3-16.7L2435 61c-10-9.5-17-14.4-24-16.5-1.4-.4-4.2-2.3-6.4-4.1a36 36 0 0 0-9.7-5.3 41 41 0 0 1-9.6-4.9c-4.4-3.5-5-3.7-15.8-5.6a59 59 0 0 1-14.3-4.5c-7.9-4-13-5-31.7-6.1-8.9-.5-16.8-1.5-19.4-2.4-5.7-2.1-41.5-2.1-50.6 0M18.3 16c-1.2.5-3 2.1-4 3.7-1.7 2.6-1.8 9-2.6 111.3-1.8 266.8-1.9 323.7-.3 327.5 2.7 6.3 3.9 6.5 44.3 6.4 38.7 0 41.1-.3 44.7-5.2 2.1-2.8 2.1-3.5 2.4-78.4.2-62.4.5-76.2 1.7-79 2.8-6.6-2-6.3 105.5-6.3 109.5 0 103.4.4 104.5-7.2.3-2.4.5-17.6.3-33.8-.3-25.3-.5-29.9-2-32.6-3.4-6.2 2-5.9-106-6.4l-98.8-.5-2.6-2.6-2.6-2.7V99.8l2.6-2.7 2.6-2.6 111.9-.5c111.6-.5 112-.5 114.8-2.6a26 26 0 0 0 5.3-6.5c2.5-4.4 2.5-4.4 2.5-31.9 0-30-.2-31.3-5.8-35.4l-2.8-2.1-156.7-.2a7026 7026 0 0 0-158.9.7m411 0a8 8 0 0 0-3.2 2.9c-1.5 2.7-1.6 440.4-.1 443.1 1.5 2.9 6.1 3.1 47.2 2.8 34.6-.3 37.9-.4 39.5-2.1s1.8-12.1 2.1-220c.2-151 0-219.3-.8-221.9-.8-2.7-1.8-3.9-4.2-4.7-3.8-1.3-77.2-1.4-80.5-.1m208.2.4a9 9 0 0 0-4.3 4c-1.7 3.8-1.8 433.7-.1 438.6 2.3 6.4-7.2 6 158.1 6 86 0 152-.4 154.2-1s4.8-1.8 6-3c2-2 2.1-2.9 2.1-32.8 0-29.1-.1-30.9-2-34.2a21 21 0 0 0-5.5-5.5c-3.4-2-5.1-2-110.7-2.5-101.2-.5-107.3-.6-109-2.3s-1.8-10.7-2.3-181c-.5-168.6-.6-179.4-2.2-182-3.5-5.2-3.6-5.2-43.8-5.4-29.7-.2-38.1 0-40.5 1.1m388.8.1c-6.8 2.9-6.3-15.4-6.3 223 0 187 .2 216 1.5 219.1 2.6 6.2 3.9 6.4 44.2 6.3 38.3 0 41.1-.3 44.5-4.9 1.8-2.5 1.9-8.6 1.8-217.9 0-118.5-.3-216.6-.6-218-.9-3.7-4.2-7-8.3-8.1a408 408 0 0 0-38.6-1c-27.6.1-35.7.4-38.2 1.5m840.8-.2c-1.3.6-3.4 2.5-4.5 4l-2.1 2.8-.3 216c-.2 188.7 0 216.3 1.2 219.4 2.7 6.3 4 6.5 44.3 6.4 38.7 0 41.1-.3 44.7-5.2l2.1-2.8.3-210.7c.2-146.7-.1-212.8-.8-217.7-1.2-7.9-3.4-11-8.9-12.5s-73-1.3-76 .3m708.3-.2c-1.7.5-3.9 1.8-5 3-1.9 2.1-1.9 6.8-2.2 220.1-.1 155.5.1 218.5.9 219.9.6 1.2 2.9 2.9 5.2 4 3.9 1.7 7 1.9 40 1.9 39.4 0 41.2-.2 44.1-5.9 1.4-2.7 1.6-24.6 1.6-216.3-.1-117.3-.5-215.3-.9-217.7a16 16 0 0 0-3.5-7l-2.6-2.6-37.3-.2c-20.4-.1-38.6.3-40.3.8m148.7.2a14 14 0 0 0-5.5 4c-2 2.7-2.1 3.9-2.1 34.1 0 34.2 0 34.3 6.2 38.3 2.5 1.7 7.9 1.8 71 2.3 54.1.4 68.5.8 69.5 1.8 1.1 1.1 1.4 35.8 1.8 182.7.5 172.4.6 181.5 2.3 183.2s4.9 1.8 41.4 2.1c28.3.2 40.5-.1 42.5-.9s3.1-2.2 3.9-5.3c.8-2.9 1-53.7.8-181.8-.4-169.5-.3-177.8 1.4-179.5s6.2-1.8 69.5-2.3c61.3-.5 68-.7 70.8-2.2 5.6-3 5.9-5.2 5.9-37.8s-.3-34.8-5.9-37.8c-2.9-1.6-15.9-1.7-186.6-1.9-140.5-.2-184.3.1-186.9 1m560.4.5c-5 2.4-6 3.6-8.9 11-1.3 3.3-3.7 8-5.4 10.4a41 41 0 0 0-4.7 10.6c-.8 3.4-3.3 9-5.5 12.3a40 40 0 0 0-5 11.4c-.6 3-2.2 6.9-3.5 8.7a29 29 0 0 0-6.4 14c-.8 3.6-2.4 7.2-4.6 10a30 30 0 0 0-5 10.8c-.9 3.6-3.2 8.8-5.1 11.6a47 47 0 0 0-5.3 11.8c-1 3.7-3.4 9.1-5.4 11.9-1.9 2.9-4 7.4-4.6 10.1a35 35 0 0 1-6.3 13.5c-1 1.3-2.5 4.9-3.4 8a57 57 0 0 1-4.9 11.1c-1.8 3-4.1 8.2-5 11.5s-3.1 8.2-4.8 11c-1.6 2.7-4 8.1-5.3 11.9a64 64 0 0 1-5.5 11.7 55 55 0 0 0-4.9 10.7c-.9 3.3-3.1 8-4.8 10.4a40 40 0 0 0-4.7 10.9c-.9 3.5-3.2 8.6-5.1 11.4-1.8 2.7-4.2 8-5.2 11.6a33 33 0 0 1-5 10.5 31 31 0 0 0-4.7 10.4c-.9 3.6-3.1 8.8-4.9 11.5a50 50 0 0 0-5 11 71 71 0 0 1-5.6 12.5 47 47 0 0 0-5 11.4c-1.2 5.6-2.4 8-5.6 11.9a21 21 0 0 0-3.5 7c-2.5 9.3-3.2 10.9-5.6 13.8a38 38 0 0 0-4.9 10.5 60 60 0 0 1-5.3 12.3 54 54 0 0 0-5 11.1 61 61 0 0 1-5.2 11.5c-4.1 6.5-7.1 16.8-5.9 20.1a7 7 0 0 0 3.5 3.4 726 726 0 0 0 83.5-.3c1.4-.7 3.4-3 4.5-5.2s3.4-6.5 5.2-9.6 3.8-8 4.4-11a30 30 0 0 1 6.3-13.6c1.3-1.7 2.8-5.8 3.5-9 .7-3.6 2.5-7.9 4.6-11.1 2-2.8 4.2-8 5.1-11.4a60 60 0 0 1 5.3-12.8l5.2-9.5c.8-1.6 2.6-3.5 3.9-4.2 3.2-1.6 206-1.9 210.6-.3 3.6 1.3 4.7 3 6.3 9.6.7 2.8 2.8 7.2 4.6 9.9q3.4 4.8 4.6 10.8c.7 3.6 2.5 7.8 4.5 10.8a45 45 0 0 1 5.4 12.1c1.1 4 3.5 9.7 5.4 12.8 1.9 3 4.2 8.4 5.1 11.9 1.9 7.3 9.3 18.7 13.2 20.2 2.7 1 77.2 1.3 82.1.3 6.7-1.3 6.4-11.4-.7-23.4-2.2-3.6-4.6-9-5.5-12-.8-3.1-2.9-7.6-4.6-10.1-1.7-2.6-4-7.5-5.1-11a54 54 0 0 0-5.1-11.1 53 53 0 0 1-4.8-11 51 51 0 0 0-5.4-11.2c-2-3-3.9-7.4-4.6-10.8q-1.1-5.5-4.5-10c-2.2-2.7-4-6.8-5-10.8-.9-3.7-3.2-8.8-5.2-11.8-2-2.9-4.4-8.3-5.4-12-1.1-3.7-3.5-9-5.3-11.7-1.9-2.8-4-7.3-4.7-10-1.4-5.9-3.3-10-6.4-13.7a23 23 0 0 1-3.5-8c-.7-2.9-2.9-8.2-5-11.8a53 53 0 0 1-5.1-11.3c-.6-2.7-2.7-7-4.5-9.7s-4-7.4-4.9-10.6a45 45 0 0 0-5-10.9 55 55 0 0 1-5.4-12 44 44 0 0 0-5.6-12c-2.1-3-3.9-7.1-4.6-10.5a24 24 0 0 0-6-13 30 30 0 0 1-4.4-10.5c-.9-4.2-2.5-8-3.9-9.5a21 21 0 0 1-5.6-11.6c-.6-2.7-2.7-7.5-4.6-10.6a75 75 0 0 1-5.5-11.5 72 72 0 0 0-5.3-11.3c-1.9-3-3.9-7.5-4.6-10s-2.9-7.7-5-11.5a83 83 0 0 1-5.4-12.5c-.8-3.1-3.1-7.7-4.9-10.4-2.2-3-3.9-6.9-4.6-10.5a26 26 0 0 0-4.9-10.7 28 28 0 0 1-5.1-11c-1.1-4.8-2.2-6.8-6.7-11.4l-5.3-5.5-37.3-.2c-34.4-.3-37.6-.2-41.3 1.5m42.1 110.1c5.2 3.7 6.9 6.5 8.9 14.2a42 42 0 0 0 5 11.4c1.9 2.8 4 7.7 4.8 11.1 1.5 6.4 2.4 8.4 6.2 14 1.3 1.9 2.9 6 3.6 9s3 8.5 5.1 12.1 4.4 9 5.2 12 3.2 8.4 5.4 12.1 4.4 9.2 5.1 12.2c.7 3.3 2.6 7.6 4.6 10.4 2.2 3.1 3.9 7 4.6 10.7.7 3.4 2.6 8.1 4.5 11.1q9.5 14.6 1.7 20.8c-2.5 2-3.6 2-66.8 2s-64.3 0-66.8-2c-5.1-4-4.3-14.1 1.7-24a62 62 0 0 0 5.6-13c1.2-4.1 3.6-9.4 5.2-11.9 1.7-2.4 3.9-7.5 4.8-11.3 1-3.9 3.4-9.2 5.3-12.1 2.1-3 4-7.5 4.6-10.7.7-3 2.7-8 4.5-11 1.9-3 4.4-8.8 5.5-12.7a67 67 0 0 1 5.6-13c1.9-3.2 3.9-8.1 4.5-10.8s2.8-7.9 4.9-11.5 4.5-8.9 5.1-11.9c1.2-5 4.6-10.1 6.8-10.1.5 0 2.7 1.3 4.8 2.9m309.5-110.6a14 14 0 0 0-5.5 4l-2.1 2.8.2 107.2c.4 194.2 1.6 326.9 3.1 329.5 3.1 5.4-4 5.2 158.9 5.1 114.1 0 151.6-.3 154.2-1.2a14 14 0 0 0 5.5-4c2-2.7 2.1-4 2.1-31.5 0-27.8-.1-28.8-2.2-32.2a41 41 0 0 0-5.3-6.5l-3.1-3-107.3-.5c-101.1-.5-107.3-.6-109.9-2.3a10 10 0 0 1-3.7-4.3c-.6-1.6-1-68.6-1-177.2 0-112.6-.4-176-1-178.3-.6-1.9-2.2-4.6-3.6-6l-2.6-2.4-36.6-.2c-26.7-.2-37.6.1-40.1 1M1225 19.7c-6.8 3.5-7 4.6-7 43.5 0 23.8.4 35.5 1.1 37.2a12 12 0 0 0 4.8 4.3c3.4 1.7 12.2 1.8 171.1 2l167.5.3 9 2.5c5 1.4 12.8 3.4 17.5 4.5a62 62 0 0 1 12.5 4.5c2.2 1.3 7.2 4 11 5.8 3.9 1.9 9 5 11.3 7 2.4 2.1 4.8 3.7 5.3 3.7 1.5 0 23.9 23.1 25.6 26.4.8 1.5 2.9 4.9 4.7 7.5s5.9 9.9 9 16.4a75 75 0 0 1 8.7 29.5c3.6 22.2 3.6 28.5-.1 50.4-3.1 18.2-3.7 20-13.9 39.4a133 133 0 0 1-14.4 20.9l-5.9 6.1a121 121 0 0 1-32 24.5 92 92 0 0 0-9.4 5c-1.7 1-11.2 4-21 6.6l-17.9 4.7-80 .6c-60 .4-80.5.8-82.1 1.7-4.2 2.4-4.5 5.1-4.2 41.2l.3 34.3 2.3 1.8c1.2 1 4.6 2.2 7.5 2.5 2.8.4 45.7.5 95.2.2 96.7-.4 94.5-.3 106.5-5.6a108 108 0 0 1 13-4.1 66 66 0 0 0 13.8-5.2c2.8-1.6 7.8-4 11-5.2 3.1-1.3 8.6-4.2 12.1-6.4s6.9-4.2 7.5-4.2 3.4-1.8 6.1-4.1 6.7-5 8.8-6c2.1-1.1 4.1-2.7 4.4-3.5s2.4-2.8 4.7-4.3c7.4-5.2 32.6-31.4 35.6-37.1.7-1.4 2.6-4 4.1-5.8 1.6-1.8 4.1-5.6 5.5-8.5a69 69 0 0 1 5.5-8.7 36 36 0 0 0 4.9-9.4c1.1-3.3 3.3-8 4.9-10.5s3.9-8.3 5.1-12.9a101 101 0 0 1 4.4-13.7c4.8-10.7 5.1-14.2 5.1-60 0-45.9-.2-48.1-5.2-59.4-1.3-3-3.2-9-4.3-13.3a71 71 0 0 0-5.4-14.1 88 88 0 0 1-4.6-10c-.6-2-2.6-5.9-4.5-8.5a93 93 0 0 1-5.5-9.2 67 67 0 0 0-6-9 56 56 0 0 1-5-6.8c-1.5-3.1-5.9-7.8-20.7-22.6A145 145 0 0 0 1679 65c-1.4-.7-4-2.6-5.8-4.2a58 58 0 0 0-9.1-5.7c-3.2-1.7-7.1-4-8.7-5.4a36 36 0 0 0-7.9-4.2c-2.7-1-7.7-3.2-11-5a72 72 0 0 0-13.8-5.4c-4.3-1.2-10.6-3.3-14-4.7s-11-3.4-16.9-4.5c-5.8-1-14.8-3.1-20-4.6l-9.3-2.8-167-.2c-157.7-.3-167.2-.2-170.5 1.4"/><path d="M1227.1 197c-1.8.4-4.5 2-6 3.4l-2.6 2.6-.3 122.7c-.2 106.7 0 122.9 1.3 124.9 2.4 3.7 9 4.4 44.3 4.4 33.7 0 39.4-.6 41.2-4 .6-1.2 1-29.5 1-80.7 0-61.5.3-79.3 1.3-81.3 2.9-5.7-3.3-5.5 127.8-6l120.6-.5 9.6-4.8c7.6-3.8 10.7-6 14.3-10.2a49 49 0 0 0 10.8-27.5 45 45 0 0 0-21.3-36.4l-9.1-4.7-4.5-2.4-162.5-.2c-89.4-.1-164 .2-165.9.7"/></svg></a>
+      <div class="navlinks" id="menu">
+        <a href="#usluge">Usluge</a>
+        <a href="galerija.html">Galerija</a>
+        <a href="#o-meni">O meni</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="#kontakt" class="btn">Rezervišite termin</a>
+      </div>
+      <button class="burger" id="burger" aria-label="Meni">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero protect" data-price="portret">
+  <div class="hero-img">
+    <img src="https://picsum.photos/seed/filiphero7/1920/1200" alt="Fotografija — Filip Digital">
+  </div>
+  <span class="wm">© Filip Digital</span>
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="eyebrow">Filip Digital · Fotografija</span>
+      <h1>Svetlo. Trenutak. <span class="amber">Zauvek.</span></h1>
+      <p class="lead">Događaji, portreti, sport i nekretnine — zabeleženi kako treba. Trenuci se dešavaju jednom; posao mi je da ostanu.</p>
+      <div class="hero-cta">
+        <a href="galerija.html" class="btn">Pogledajte galeriju</a>
+        <a href="#kontakt" class="btn ghost">Zakažite snimanje</a>
+      </div>
+    </div>
+  </div>
+  <div class="scrollcue">SCROLL</div>
+</section>
+
+<!-- USLUGE / KATEGORIJE -->
+<section id="usluge">
+  <div class="wrap">
+    <div class="sechead">
+      <div>
+        <span class="eyebrow">Šta radim</span>
+        <h2 style="margin-top:14px">Četiri terena,<br>jedan kadar.</h2>
+      </div>
+      <p>Svaka kategorija ima svoju pripremu, opremu i pristup. Izaberite ono što vam treba — ostalo je moja briga.</p>
+    </div>
+    <div class="cats">
+      <a class="cat" href="galerija.html#dogadjaji">
+        <img src="https://picsum.photos/seed/dogadjaji3/600/800" alt="Događaji">
+        <span class="arrow">↗</span>
+        <div class="cat-body"><span class="cat-idx">01</span><h3>Događaji</h3><span>Venčanja · proslave · nastupi</span></div>
+      </a>
+      <a class="cat" href="galerija.html#portreti">
+        <img src="https://picsum.photos/seed/portreti9/600/800" alt="Portreti">
+        <span class="arrow">↗</span>
+        <div class="cat-body"><span class="cat-idx">02</span><h3>Portreti</h3><span>Lični · porodični · biznis</span></div>
+      </a>
+      <a class="cat" href="galerija.html#sport">
+        <img src="https://picsum.photos/seed/sport12/600/800" alt="Sport">
+        <span class="arrow">↗</span>
+        <div class="cat-body"><span class="cat-idx">03</span><h3>Sport</h3><span>Utakmice · trke · akcija</span></div>
+      </a>
+      <a class="cat" href="galerija.html#nekretnine">
+        <img src="https://picsum.photos/seed/nekretnine5/600/800" alt="Nekretnine">
+        <span class="arrow">↗</span>
+        <div class="cat-body"><span class="cat-idx">04</span><h3>Nekretnine</h3><span>Enterijer · oglasi · Airbnb</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIJA TEASER -->
+<section id="galerija" style="padding-top:0">
+  <div class="wrap">
+    <div class="sechead">
+      <div>
+        <span class="eyebrow">Izbor radova</span>
+        <h2 style="margin-top:14px">Iz galerije</h2>
+      </div>
+      <a href="galerija.html" class="btn ghost">Cela galerija →</a>
+    </div>
+    <div class="gal-teaser" id="teaser">
+      <!-- filled by JS as protected images -->
+    </div>
+  </div>
+</section>
+
+<!-- O MENI -->
+<section id="o-meni">
+  <div class="wrap about">
+    <div class="portrait protect" data-price="portret">
+      <img src="https://picsum.photos/seed/filipportret2/800/1000" alt="Filip">
+      <span class="wm">© Filip Digital</span>
+    </div>
+    <div>
+      <span class="eyebrow">O meni</span>
+      <h2 style="margin-top:14px">Iza objektiva —<br>Filip.</h2>
+      <p>Fotografijom se bavim jer verujem da najbolje priče traju sekund. Radim mirno, bez poziranja na silu, i tražim onaj kadar u kome ste zaista vi.</p>
+      <p>Od venčanja i sportskih terena do praznih stanova koje treba pretvoriti u oglas — pristup je isti: svetlo, strpljenje i oko za detalj.</p>
+      <div class="stats">
+        <div class="stat"><b>8+</b><span>godina iskustva</span></div>
+        <div class="stat"><b>300+</b><span>snimanja</span></div>
+        <div class="stat"><b>4</b><span>oblasti rada</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow">Kontakt</span>
+      <h2 style="margin-top:14px">Imate događaj na vidiku?</h2>
+      <p>Javite se s datumom i idejom — vraćam se s terminom i ponudom istog dana. Bez obaveze.</p>
+      <a href="https://wa.me/381600000000" class="btn">Pišite na WhatsApp</a>
+    </div>
+    <div class="clist">
+      <a class="crow" href="tel:+381600000000">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <div><small>Telefon</small><strong>+381 60 000 0000</strong></div>
+      </a>
+      <a class="crow" href="mailto:kontakt@filipdigital.com">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+        <div><small>Email</small><strong>kontakt@filipdigital.com</strong></div>
+      </a>
+      <a class="crow" href="https://instagram.com/filipdigital" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <div><small>Instagram</small><strong>@filipdigital</strong></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Filip Digital · Sve fotografije su zaštićene autorskim pravom.</span>
+    <span>Izrada sajta · <a href="https://rondo.rs" target="_blank" rel="noopener" style="color:var(--accent)">Rondo</a></span>
+  </div>
+</footer>
+
+<!-- LICENSE MODAL -->
+<div class="modal-bg" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="modal">
+    <button class="xclose" id="mclose" aria-label="Zatvori">×</button>
+    <div class="modal-top">
+      <span class="lk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+      <div>
+        <h3 id="mtitle">Ova fotografija je zaštićena</h3>
+        <p>Preuzimanje bez licence nije dostupno. Želite ovu sliku? Odaberite upotrebu — original bez vodenog žiga stiže u punoj rezoluciji.</p>
+      </div>
+    </div>
+    <div class="tiers" id="tiers"></div>
+    <div class="modal-foot">
+      <a href="https://wa.me/381600000000" class="btn">Zatražite sliku →</a>
+      <button class="btn ghost" id="mcancel">Odustani</button>
+    </div>
+    <div class="modal-note">Cene su orijentacione i zavise od formata i tiraža. Nakon dogovora dobijate original bez potpisa i račun.</div>
+  </div>
+</div>
+
+<script>
+  /* nav scroll state */
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40));
+  /* mobile menu */
+  const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',()=>menu.classList.toggle('show'));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('show')));
+
+  /* ---- build protected teaser gallery ---- */
+  const seeds=['g21','g22','g23','g24','g25','g26'];
+  const teaser=document.getElementById('teaser');
+  seeds.forEach(s=>{
+    const d=document.createElement('div');
+    d.className='gt protect';d.dataset.price='foto';
+    d.innerHTML=`<img src="https://picsum.photos/seed/${s}/600/600" alt="Rad iz galerije" loading="lazy">
+      <span class="wm">© Filip Digital</span>
+      <span class="lockbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Licenca</span>`;
+    teaser.appendChild(d);
+  });
+
+  /* ---- IMAGE PROTECTION + PRICE MODAL ---- */
+  const TIERS={
+    foto:[
+      {n:'Digitalni original',d:'Puna rezolucija, lična upotreba',p:'2.500 din'},
+      {n:'Web / društvene mreže',d:'Licenca za online objavu',p:'4.000 din'},
+      {n:'Komercijalna upotreba',d:'Reklame, štampa, brend',p:'od 9.000 din'}
+    ],
+    portret:[
+      {n:'Retuširan portret',d:'1 obrađena fotografija',p:'3.000 din'},
+      {n:'Mini paket',d:'5 obrađenih fotografija',p:'11.000 din'},
+      {n:'Komercijalna licenca',d:'Upotreba u marketingu',p:'od 12.000 din'}
+    ]
+  };
+  const modal=document.getElementById('modal'),tiersBox=document.getElementById('tiers');
+  function openModal(key){
+    const list=TIERS[key]||TIERS.foto;
+    tiersBox.innerHTML=list.map(t=>
+      `<div class="tier"><div class="t-name">${t.n}<small>${t.d}</small></div><div class="t-price">${t.p}</div></div>`).join('');
+    modal.classList.add('open');
+  }
+  function closeModal(){modal.classList.remove('open')}
+  document.getElementById('mclose').onclick=closeModal;
+  document.getElementById('mcancel').onclick=closeModal;
+  modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+  addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+  /* intercept right-click / drag / long-press on protected areas -> sell */
+  function bind(el){
+    const key=el.dataset.price||'foto';
+    el.addEventListener('contextmenu',e=>{e.preventDefault();openModal(key)});
+    el.addEventListener('dragstart',e=>e.preventDefault());
+    let timer=null;
+    el.addEventListener('touchstart',()=>{timer=setTimeout(()=>openModal(key),550)},{passive:true});
+    ['touchend','touchmove','touchcancel'].forEach(ev=>el.addEventListener(ev,()=>clearTimeout(timer),{passive:true}));
+  }
+  document.querySelectorAll('.protect').forEach(bind);
+
+  /* block common save shortcuts + drag on whole doc images */
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&['s','u'].includes(e.key.toLowerCase())){e.preventDefault();openModal('foto');}
+  });
+</script>
+</body>
+</html>
